@@ -374,9 +374,10 @@ def turn_on_screen():
     except Exception as e:
         print(f"錯誤")
 def Key_Return():
+    global d
     try:
-        subprocess.run(["adb", "-s", device_id, "shell", "input", "keyevent", "4"], check=True)
-  
+        #subprocess.run(["adb", "-s", device_id, "shell", "input", "keyevent", "4"], check=True)
+        d.press("back")
         print("Key_Return")
     except Exception as e:
         print(f"Key_Return 錯誤")
@@ -566,10 +567,10 @@ def find_element_by_text(device_id, target_text):
     for el in d.xpath('//*').all():
         text = el.text
         if str(text) != "":
-            print("text:"+ str(text))
+            #print("text:"+ str(text))
             bounds = el.attrib.get('bounds')
             if str(text).find(target_text) > -1:
-                print("中了")
+                print(str(text) + " " + target_text + " " + "中了")
             if text and target_text in text:
                 return el   # 找到就回傳元件
 
@@ -641,6 +642,9 @@ def ReLoadShopee():
     elif resolution_width == 1080 and resolution_height == 2400 and density == 480 : #(1080, 2400)  de824891  :
         tap(device, "620 170 ")
         time.sleep(2.0)
+    elif resolution_width == 720 and resolution_height == 1600 and density == 320 : #(1080, 2400)  de824891  :
+        tap(device, "620 170 ")
+        time.sleep(2.0)
     else:
         tap(device, "600 203 ")
         time.sleep(2.0)
@@ -670,7 +674,9 @@ def Nextshow(temp):
     
     #重啟Shopee
     ReLoadShopee()
-
+    
+    
+        
     bound2 = get_bounds_by_text(d, "短影音")
     if bound2:
         click_bounds(d, bound2)
@@ -765,6 +771,28 @@ def Nextshow(temp):
 
             Key_Return()
             nextsession = 1
+    elif resolution_width == 720 and resolution_height == 1600 and density == 320 : #(1080, 2400)  de824891  :
+        time.sleep(5.0)
+        tap(device, "500 603 ")
+        time.sleep(2.0)
+
+        bounds = get_bounds_by_text(d, "下一場次")
+        if bounds:
+            click_bounds(d, bounds)
+        time.sleep(2.0)    
+        bounds = get_bounds_by_text(d, "簽到")
+        if bounds:
+            click_bounds(d, bounds)
+        time.sleep(2.0)    
+        bounds = get_bounds_by_text(d, "領取")
+        if bounds:
+            click_bounds(d, bounds)
+      
+
+
+        Key_Return()
+        time.sleep(2.0)   
+        nextsession = 1
     else:
         tap(device, "500 203 ")
         time.sleep(2.0)
@@ -780,13 +808,18 @@ def Nextshow(temp):
         click_bounds(d, bounds)
         time.sleep(4.0)
 
-    tap(device, "500 603 ")
-    time.sleep(2.0)
+    actionx = (resolution_width / 2 )
+    actiony = (resolution_height / 3 )* 2
+    click_action(d, actionx , actiony)
 
-    #for el in d.xpath('//*').all():
+    # for el in d.xpath('//*').all():
     #   text = el.text
     #   print(text)
 
+    bounds = get_bounds_by_text(d, "點擊以領取獎勵！")
+    if bounds:
+        click_bounds(d, bounds)
+        time.sleep(4.0)
     bounds = get_bounds_by_text(d, "點擊領取獎勵！")
     if bounds:
         click_bounds(d, bounds)
@@ -848,6 +881,11 @@ def Nextshow(temp):
         if bounds:
             click_bounds(d, bounds)
             time.sleep(2.0)
+        bounds = get_bounds_by_text(d, "點擊以領取")
+        if bounds:
+            click_bounds(d, bounds)
+            time.sleep(2.0)
+            
 
     
     time.sleep(2.0)
@@ -865,7 +903,7 @@ def Nextshow(temp):
         bound2 = get_bounds_by_text(d, "我的蝦幣")
         if bound2:
             click_bounds(d, bound2)
-            time.sleep(4.0)
+            time.sleep(2.0)
             
             #actionx = (resolution_width / 2 )
             #actiony = (resolution_height / 2 ) + 100
@@ -999,7 +1037,33 @@ def Nextshow(temp):
                 Key_Return()
                 time.sleep(5.0)
 
-                   
+            elif resolution_width == 720 and resolution_height == 1600 and density == 320: #deviceid == "FA75V1802306": (1440, 2560)
+                actionx = (resolution_width / 2 )
+                actiony = (resolution_height / 3 ) * 2
+                click_action(d, actionx , actiony)
+                time.sleep(5.0)
+                #滑動
+                swipe_start = '500 1500'
+                swipe_end = '500 500'
+                swipe_to_position(device, swipe_start, swipe_end)  # 确保屏幕滚动到固定位置
+                time.sleep(5.0)
+                
+                actionx = 217
+                actiony = 1281
+                click_action(d, actionx , actiony)
+                time.sleep(5.0)
+                    
+                actionx = (resolution_width / 2 )
+                actiony = ((resolution_height / 3 ) * 2 )- 200
+                click_action(d, actionx , actiony)
+                time.sleep(5.0)
+                Key_Return()
+                time.sleep(5.0)
+
+                Key_Return()
+                time.sleep(5.0)
+
+                
             Key_Return()
             time.sleep(5.0)
             # Key_Return()
@@ -1048,7 +1112,18 @@ def Nextshow(temp):
                 actiony = 2055
                 click_action(d, actionx , actiony)
                 time.sleep(5.0)
-
+            elif resolution_width == 720 and resolution_height == 1600 and density == 320:#deviceid == "R58N10RXWVF":
+                #滑動
+                swipe_start = '500 1400'
+                swipe_end = '500 400'
+                swipe_to_position(device, swipe_start, swipe_end)  # 确保屏幕滚动到固定位置
+                time.sleep(5.0)
+            
+                actionx = 357
+                actiony = 391
+                click_action(d, actionx , actiony)
+                time.sleep(5.0)
+                
             
             Key_Return()
             time.sleep(5.0)
@@ -1189,6 +1264,57 @@ def judgment(temp):
         if resulttext.find("x") > -1 or resulttext.find("大") > -1 or resulttext.find("十") > -1:
             index = 1800 
             tap(device, str(resolution_width / 2) + " " + str(index))
+            
+    elif resolution_width == 720 and resolution_height == 1600 and density == 320:#deviceid == "R58N10RXWVF":
+        start_point = (475, 1350)  # 起始坐標 (x, y)
+        end_point = (594, 1410)    # 結束坐標 (x, y)
+        img = capture_screenshot(device)
+        cropped_img = crop_image(img, start_point, end_point)
+        resulttext = paddleocr_image(cropped_img)    
+        if resulttext.find("允許")  > -1 :
+            tap(device, str(534) + " " + str(1380))
+            
+        # 截圖並裁剪 偵測X 去按下
+        if resolution_width == 720 and resolution_height == 1600:
+            start_point = (250, 1300)  # 起始坐標 (x, y)
+            end_point = (350, 1450)    # 結束坐標 (x, y)
+        else:
+            start_point = (480, 1780)  # 起始坐標 (x, y)
+            end_point = (640, 1900)    # 結束坐標 (x, y)
+
+        img = capture_screenshot(device)
+        cropped_img = crop_image(img, start_point, end_point)
+        resulttext = ddddocr_image(cropped_img)  
+        #resulttext2 = pytesseract_image_Chitra(cropped_img)  
+        if resulttext.find("x") > -1 or resulttext.find("大") > -1 or resulttext.find("十") > -1:
+            index = 1800 
+            tap(device, str(resolution_width / 2) + " " + str(index))
+
+        # 截圖並裁剪 偵測X 去按下
+        if resolution_width == 720 and resolution_height == 1600:
+            start_point = (250, 1300)  # 起始坐標 (x, y)
+            end_point = (350, 1450)    # 結束坐標 (x, y)
+        else:
+            start_point = (480, 1730)  # 起始坐標 (x, y)
+            end_point = (640, 1850)    # 結束坐標 (x, y)
+
+
+        # 截圖並裁剪
+        img = capture_screenshot(device)
+        cropped_img = crop_image(img, start_point, end_point)
+        resulttext = ddddocr_image(cropped_img)  
+        #resulttext2 = pytesseract_image_Chitra(cropped_img)  
+        if resulttext.find("x") > -1 or resulttext.find("大") > -1 or resulttext.find("十") > -1:
+            index = 1800 
+            tap(device, str(resolution_width / 2) + " " + str(index))
+            
+        #tap(device, str(344) + " " + str(1070))
+
+        #tap(device, str(375) + " " + str(975))
+        #Key_Return()
+
+        
+
     else:
         # 截圖並裁剪 偵測X 去按下
         if resolution_width == 720 and resolution_height == 1560:
@@ -1266,9 +1392,26 @@ def judgment(temp):
             bounds = ele.attrib.get('bounds')
             click_bounds(d, bounds)
  
- 
+    ele2 = find_element_by_text(device_id,"再試一次")     
+    if ele2 is not None :
+        bounds = ele.attrib.get('bounds')
+        click_bounds(d, bounds)
 
-
+    ele2 = find_element_by_text(device_id,"請再試一次")     
+    if ele2 is not None :
+        bounds = ele.attrib.get('bounds')
+        click_bounds(d, bounds)
+        
+    ele2 = find_element_by_text(device_id,"刷新")     
+    if ele2 is not None :
+        bounds = ele.attrib.get('bounds')
+        click_bounds(d, bounds)
+        
+    ele2 = find_element_by_text(device_id,"OK")     
+    if ele2 is not None :
+        bounds = ele.attrib.get('bounds')
+        click_bounds(d, bounds)
+            
     bounds = get_bounds_by_text(d, "明天再來")
     if bounds:
         nums = re.findall(r'\d+', bounds)
@@ -1416,6 +1559,10 @@ def judgment(temp):
     if resolution_width == 720 and resolution_height == 1560:
         start_point = (400+ Leftspace, 100)  # 起始坐標 (x, y)
         end_point = (700+ Leftspace, 1050)    # 結束坐標 (x, y)
+    elif resolution_width == 720 and resolution_height == 1600:
+        start_point = (400+ Leftspace, 100)  # 起始坐標 (x, y)
+        end_point = (700+ Leftspace, 1050)    # 結束坐標 (x, y)
+        
     else:
         start_point = (700+ Leftspace, 300)  # 起始坐標 (x, y)
         end_point = (1050+ Leftspace, 1350)    # 結束坐標 (x, y)
@@ -1451,6 +1598,9 @@ def judgment(temp):
                     d(resourceId="com.shopee.tw.dfpluginshopee7:id/img_close").click()
                     
                 if resolution_width == 720 and resolution_height == 1560:
+                    index = 935 
+                    tap(device, str(365) + " " + str(index))
+                elif resolution_width == 720 and resolution_height == 1600:
                     index = 935 
                     tap(device, str(365) + " " + str(index))
                 elif (resolution_height < 2400):
@@ -1584,6 +1734,10 @@ def judgment(temp):
             if resolution_width == 720 and resolution_height == 1560:
                 start_point = (500+ Leftspace, 100+jump)  # 起始坐標 (x, y)
                 end_point = (700+ Leftspace, 200+jump)    # 結束坐標 (x, y)
+            elif resolution_width == 720 and resolution_height == 1600:
+                start_point = (500+ Leftspace, 100+jump)  # 起始坐標 (x, y)
+                end_point = (700+ Leftspace, 200+jump)    # 結束坐標 (x, y)
+            
             elif resolution_width == 1080 and resolution_height == 2400 and density == 480:
                 start_point = (800+ Leftspace, 200+jump)  # 起始坐標 (x, y)
                 end_point = (1050+ Leftspace, 450+jump)    # 結束坐標 (x, y)
@@ -1748,9 +1902,10 @@ if __name__ == '__main__':
   goflag = 0
   #deviceid = "R58N10RXWVF"
   #deviceid = "FA75V1802306"
-  deviceid = "de824891"
+  #deviceid = "de824891"
   #deviceid = "46081JEKB10015"
   #deviceid = "CTLGAD3852600256"
+  deviceid = "ZT6LOZVKI7BUV4YD"
   
   if len(sys.argv) > 1:
         print("你輸入的參數如下：")
@@ -1852,7 +2007,7 @@ if __name__ == '__main__':
         
         now = datetime.datetime.now().time()
 
-        start_time = datetime.time(23, 57)    # 05:00
+        start_time = datetime.time(23, 58)    # 05:00
         end_time   = datetime.time(23, 59)   # 05:30
 
         if start_time <= now <= end_time:
@@ -1900,7 +2055,7 @@ if __name__ == '__main__':
                 click_action(d, actionx, actiony)
         
         start_time = datetime.time(8, 0)    # 08:00
-        end_time   = datetime.time(13, 50)   # 11:00
+        end_time   = datetime.time(13, 50)   # 11:00 datetime.time(13, 50)
         # ✅ 只有在 08:00~11:00 之間
         if start_time <= now <= end_time:
             #進行
