@@ -21,6 +21,8 @@ import socket
 import struct
 import uiautomator2 as u2
 import traceback
+from xml.etree import ElementTree as ET
+
 
 ocr = ddddocr.DdddOcr()
 # 建一次 OCR 物件就好，重複呼叫時不用每次都 new
@@ -252,7 +254,13 @@ def find_element_by_text(device_id, target_text):
             return el   # 找到就回傳元件
 
     return None  # 沒找到
-
+def get_captcha(d):
+    el = d(resourceId="tw.com.twmp.twhcewallet:id/iv_get_char")
+    if not el.exists:
+        return None
+    desc = el.info.get("contentDescription") or ""
+    m = re.search(r"驗證碼\s*(\d+)", desc)
+    return m.group(1) if m else None
 if __name__ == '__main__':
 
   deviceid = "46081JEKB10015"
@@ -445,9 +453,11 @@ if __name__ == '__main__':
 
                     start_point = (106, top)  # 起始坐標 (x, y)
                     end_point = (506, bottom)    # 結束坐標 (x, y)
-                    img = capture_screenshot(device)
-                    cropped_img = crop_image(img, start_point, end_point)
-                    resulttext = ddddocr_image(cropped_img)
+                    #img = capture_screenshot(device)
+                    #cropped_img = crop_image(img, start_point, end_point)
+                    #resulttext = ddddocr_image(cropped_img)
+                    code = get_captcha(d)
+                    resulttext = code
 
                     click_bounds(d, bounds)
                     time.sleep(1.0)

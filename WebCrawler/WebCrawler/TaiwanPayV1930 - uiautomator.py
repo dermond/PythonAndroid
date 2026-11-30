@@ -21,6 +21,7 @@ import socket
 import struct
 import uiautomator2 as u2
 import traceback
+from xml.etree import ElementTree as ET
 
 ocr = ddddocr.DdddOcr()
 # 建一次 OCR 物件就好，重複呼叫時不用每次都 new
@@ -98,6 +99,7 @@ def swipe_to_position(device, start, end, duration=500):
     time.sleep(1)  # 等待滑动完成
     
 def capture_screenshot(device):
+    global d
     result = device.screencap()
     img = Image.open(io.BytesIO(result))
      # 保存到当前工作目录
@@ -105,6 +107,11 @@ def capture_screenshot(device):
 
     
     subprocess.run(["adb", "exec-out", "screencap", "-p", ">", "screen.png"], shell=True)
+
+    root = ET.fromstring(d.dump_hierarchy())
+    for n in root.iter("node"):
+        if n.get("class") == "android.widget.ImageView":
+            print(n.get("resource-id"), n.get("content-desc"), n.get("bounds"))
 
 
     return img
@@ -253,6 +260,13 @@ def find_element_by_text(device_id, target_text):
 
     return None  # 沒找到
 
+def get_captcha(d):
+    el = d(resourceId="tw.com.twmp.twhcewallet:id/iv_get_char")
+    if not el.exists:
+        return None
+    desc = el.info.get("contentDescription") or ""
+    m = re.search(r"驗證碼\s*(\d+)", desc)
+    return m.group(1) if m else None
 
 if __name__ == '__main__':
 
@@ -275,11 +289,11 @@ if __name__ == '__main__':
   PhoneNumber = "0972461422"
   
   #匯款帳號
-  #BankPoint = "582 1186" #郵局
+  BankPoint = "582 1186" #郵局
   #BankPoint = "582 1397" #第一銀行(1)
   #BankPoint = "582 1651" #第一銀行(2) 
   #BankPoint = "582 1900" #第一銀行(3)
-  BankPoint = "582 2126" #兆豐
+  #BankPoint = "582 2126" #兆豐
  
  
   #次數
@@ -447,9 +461,11 @@ if __name__ == '__main__':
 
                     start_point = (106, top)  # 起始坐標 (x, y)
                     end_point = (506, bottom)    # 結束坐標 (x, y)
-                    img = capture_screenshot(device)
-                    cropped_img = crop_image(img, start_point, end_point)
-                    resulttext = ddddocr_image(cropped_img)
+                    #img = capture_screenshot(device)
+                    #cropped_img = crop_image(img, start_point, end_point)
+                    #resulttext = ddddocr_image(cropped_img)
+                    code = get_captcha(d)
+                    resulttext = code
 
                     click_bounds(d, bounds)
                     time.sleep(1.0)
